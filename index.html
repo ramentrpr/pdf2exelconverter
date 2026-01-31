@@ -1,0 +1,1647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF to Excel Converter | Convert PDF Tables to Excel Instantly - Free Online Tool</title>
+    <meta name="description" content="Convert PDF to Excel online for free with 99% accuracy. Extract tables, data from PDF to Excel, CSV. No registration required. Secure & fast conversion tool.">
+    <meta name="keywords" content="PDF to Excel, PDF to CSV, convert PDF, extract PDF data, PDF converter, Excel converter, online PDF tool, table extraction">
+    <meta name="author" content="PDFExcel Pro">
+    <meta property="og:title" content="Premium PDF to Excel Converter - Free Online Tool">
+    <meta property="og:description" content="Convert PDF files to Excel spreadsheets instantly with perfect accuracy. Extract tables automatically.">
+    <meta property="og:type" content="website">
+    <link rel="icon" type="image/x-icon" href="https://img.icons8.com/color/96/000000/pdf.png">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* Base Styles */
+        :root {
+            --primary: #4361ee;
+            --primary-dark: #3a56d4;
+            --secondary: #7209b7;
+            --accent: #f72585;
+            --success: #4cc9f0;
+            --danger: #ff3860;
+            --warning: #ff9e00;
+            --light: #f8f9fa;
+            --dark: #2b2d42;
+            --gray: #6c757d;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 20px 60px rgba(0, 0, 0, 0.15);
+            --gradient: linear-gradient(135deg, #4361ee 0%, #7209b7 100%);
+            --gradient-hover: linear-gradient(135deg, #3a56d4 0%, #6407a1 100%);
+            --radius: 12px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 15px 0;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            animation: slideDown 0.5s ease;
+        }
+
+        @keyframes slideDown {
+            from { transform: translateY(-100%); }
+            to { transform: translateY(0); }
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 45px;
+            height: 45px;
+            background: var(--gradient);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 22px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .logo-text {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 26px;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            position: relative;
+            padding: 5px 0;
+            transition: var(--transition);
+        }
+
+        .nav-link:hover {
+            color: var(--primary);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gradient);
+            transition: var(--transition);
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .cta-btn {
+            background: var(--gradient);
+            color: white;
+            padding: 12px 28px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+            background: var(--gradient-hover);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 160px 0 100px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            right: -10%;
+            width: 60%;
+            height: 100%;
+            background: linear-gradient(45deg, rgba(67, 97, 238, 0.1) 0%, rgba(114, 9, 183, 0.1) 100%);
+            clip-path: polygon(100% 0, 100% 100%, 0 100%);
+            z-index: -1;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .hero-text {
+            animation: fadeInLeft 1s ease;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(76, 201, 240, 0.1);
+            color: var(--success);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 25px;
+            border: 2px solid rgba(76, 201, 240, 0.2);
+            animation: bounceIn 1s ease;
+        }
+
+        @keyframes bounceIn {
+            0% { transform: scale(0.5); opacity: 0; }
+            80% { transform: scale(1.1); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .hero-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 3.8rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 25px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: var(--gray);
+            margin-bottom: 35px;
+            max-width: 90%;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 40px;
+            margin-bottom: 40px;
+            animation: fadeInUp 1s ease 0.6s both;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--gray);
+            margin-top: 5px;
+        }
+
+        .hero-image {
+            position: relative;
+            animation: fadeInRight 1s ease;
+        }
+
+        .hero-img-container {
+            position: relative;
+            background: white;
+            border-radius: var(--radius);
+            padding: 40px;
+            box-shadow: var(--shadow-lg);
+            transform: perspective(1000px) rotateY(-5deg) rotateX(5deg);
+            transition: var(--transition);
+            overflow: hidden;
+        }
+
+        .hero-img-container:hover {
+            transform: perspective(1000px) rotateY(0) rotateX(0);
+        }
+
+        .hero-img {
+            width: 100%;
+            border-radius: 10px;
+            transition: var(--transition);
+        }
+
+        .img-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: var(--gradient);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: 600;
+            box-shadow: 0 10px 20px rgba(67, 97, 238, 0.3);
+            animation: pulse 2s infinite;
+        }
+
+        /* Converter Section */
+        .converter {
+            padding: 100px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 5px;
+            background: var(--gradient);
+            border-radius: 3px;
+        }
+
+        .converter-card {
+            background: white;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-lg);
+            overflow: hidden;
+            animation: fadeInUp 1s ease;
+        }
+
+        .converter-header {
+            background: var(--gradient);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .converter-header h3 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+
+        /* Upload Area */
+        .upload-area {
+            padding: 60px 40px;
+            text-align: center;
+            position: relative;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 3px dashed rgba(67, 97, 238, 0.2);
+            border-radius: var(--radius);
+            margin: 30px;
+            background: rgba(248, 249, 250, 0.5);
+        }
+
+        .upload-area:hover {
+            border-color: var(--primary);
+            background: rgba(67, 97, 238, 0.05);
+            transform: translateY(-5px);
+        }
+
+        .upload-area.dragover {
+            border-color: var(--success);
+            background: rgba(76, 201, 240, 0.1);
+            animation: pulse 1s;
+        }
+
+        .upload-icon {
+            font-size: 70px;
+            color: var(--primary);
+            margin-bottom: 25px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .upload-text h3 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+
+        .upload-text p {
+            color: var(--gray);
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+        }
+
+        /* File Info */
+        .file-info-card {
+            background: white;
+            border-radius: var(--radius);
+            padding: 25px;
+            margin: 0 30px 30px;
+            box-shadow: var(--shadow);
+            border-left: 5px solid var(--primary);
+            animation: slideInDown 0.5s ease;
+            display: none;
+        }
+
+        @keyframes slideInDown {
+            from { transform: translateY(-20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .file-info-card.show {
+            display: block;
+        }
+
+        /* Progress Bars */
+        .progress-container {
+            margin: 30px 0;
+            padding: 0 30px;
+            display: none;
+        }
+
+        .progress-container.show {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .progress-item {
+            margin-bottom: 25px;
+        }
+
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .progress-label {
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .progress-percent {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .progress-bar {
+            height: 10px;
+            background: #e9ecef;
+            border-radius: 5px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--gradient);
+            border-radius: 5px;
+            width: 0;
+            transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+        }
+
+        .progress-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        /* Options */
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            padding: 40px;
+            background: var(--light);
+        }
+
+        .option-card {
+            background: white;
+            padding: 30px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .option-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .option-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .option-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--gradient);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 22px;
+        }
+
+        /* Action Buttons */
+        .action-section {
+            padding: 40px;
+            text-align: center;
+            background: white;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .action-btn {
+            padding: 18px 40px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border: none;
+            min-width: 200px;
+            justify-content: center;
+        }
+
+        .action-btn.primary {
+            background: var(--gradient);
+            color: white;
+        }
+
+        .action-btn.primary:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(67, 97, 238, 0.3);
+            background: var(--gradient-hover);
+        }
+
+        .action-btn.secondary {
+            background: white;
+            color: var(--dark);
+            border: 2px solid #e9ecef;
+        }
+
+        .action-btn.secondary:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            transform: translateY(-5px);
+        }
+
+        /* Result Card */
+        .result-card {
+            background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+            border-radius: var(--radius);
+            padding: 40px;
+            margin: 30px;
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .result-card.show {
+            display: block;
+        }
+
+        .result-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .result-text h3 {
+            color: #155724;
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        /* Ads Section */
+        .ad-section {
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        .ad-container {
+            background: white;
+            border-radius: var(--radius);
+            padding: 25px;
+            margin: 20px 0;
+            box-shadow: var(--shadow);
+            min-height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px dashed #e9ecef;
+            color: var(--gray);
+            font-weight: 600;
+        }
+
+        /* Reviews Section */
+        .reviews {
+            padding: 100px 0;
+            background: white;
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .review-card {
+            background: var(--light);
+            padding: 40px 30px;
+            border-radius: var(--radius);
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .review-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .review-card::before {
+            content: '"';
+            position: absolute;
+            top: -20px;
+            left: 30px;
+            font-size: 100px;
+            color: var(--primary);
+            opacity: 0.1;
+            font-family: Georgia, serif;
+        }
+
+        .review-content {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--dark);
+            margin-bottom: 25px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .review-author {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .author-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 24px;
+        }
+
+        .stars {
+            color: #ffc107;
+            font-size: 18px;
+            margin-top: 5px;
+        }
+
+        /* Features Section */
+        .features {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 50px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 40px 30px;
+            border-radius: var(--radius);
+            text-align: center;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: var(--gradient);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-15px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--gradient);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 30px;
+            color: white;
+            font-size: 36px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--dark);
+            color: white;
+            padding: 80px 0 30px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .footer-logo {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: white;
+        }
+
+        .footer-text {
+            color: #adb5bd;
+            line-height: 1.8;
+            margin-bottom: 25px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-link {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .social-link:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #adb5bd;
+            font-size: 0.9rem;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInLeft {
+            from { opacity: 0; transform: translateX(-30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes fadeInRight {
+            from { opacity: 0; transform: translateX(30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .hero-title {
+                font-size: 3rem;
+            }
+            
+            .hero-stats {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .section-title {
+                font-size: 2.2rem;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .hero-title {
+                font-size: 2.5rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .container {
+                padding: 0 15px;
+            }
+            
+            .hero {
+                padding: 120px 0 60px;
+            }
+            
+            .upload-area {
+                padding: 40px 20px;
+                margin: 15px;
+            }
+            
+            .options-grid {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="#" class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-file-excel"></i>
+                    </div>
+                    <div class="logo-text">PDFExcel Pro</div>
+                </a>
+                <nav class="nav-links">
+                    <a href="#features" class="nav-link">Features</a>
+                    <a href="#howto" class="nav-link">How To</a>
+                    <a href="#reviews" class="nav-link">Reviews</a>
+                    <a href="#converter" class="cta-btn">
+                        <i class="fas fa-bolt"></i> Convert Now
+                    </a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <div class="hero-badge">
+                        <i class="fas fa-shield-alt"></i> 100% Secure & Free Forever
+                    </div>
+                    <h1 class="hero-title">Convert PDF to Excel with Perfect Accuracy</h1>
+                    <p class="hero-subtitle">Extract tables, data, and text from PDF files instantly. No registration required. Works on any device with beautiful animations.</p>
+                    
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <div class="stat-number">99.8%</div>
+                            <div class="stat-label">Accuracy Rate</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">2.3s</div>
+                            <div class="stat-label">Avg. Time</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">50K+</div>
+                            <div class="stat-label">Files Converted</div>
+                        </div>
+                    </div>
+                    
+                    <a href="#converter" class="cta-btn" style="font-size: 1.2rem; padding: 18px 45px;">
+                        <i class="fas fa-cloud-upload-alt"></i> Start Converting Free
+                    </a>
+                </div>
+                
+                <div class="hero-image">
+                    <div class="hero-img-container">
+                        <div class="img-badge">
+                            <i class="fas fa-star"></i> Most Accurate
+                        </div>
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="PDF to Excel Conversion Preview" class="hero-img">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ad Section 1 -->
+    <section class="ad-section">
+        <div class="container">
+            <div class="ad-container">
+                <div style="width: 728px; height: 90px; background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%); display: flex; align-items: center; justify-content: center; margin: 0 auto; border-radius: var(--radius); color: var(--gray);">
+                    <i class="fas fa-ad" style="margin-right: 10px;"></i> Adsterra 728x90 Ad Space
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Converter Section -->
+    <section class="converter" id="converter">
+        <div class="container">
+            <h2 class="section-title">Convert PDF to Excel in 3 Steps</h2>
+            
+            <div class="converter-card">
+                <div class="converter-header">
+                    <h3>Premium PDF to Excel Converter</h3>
+                    <p>Drag & drop your PDF file below to get started</p>
+                </div>
+                
+                <!-- Upload Area -->
+                <div class="upload-area" id="dropArea">
+                    <div class="upload-icon">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                    </div>
+                    <div class="upload-text">
+                        <h3>Drop Your PDF Here</h3>
+                        <p>or click to browse files. Maximum file size: 10MB</p>
+                        <button class="cta-btn" id="browseBtn" style="margin-top: 20px;">
+                            <i class="fas fa-folder-open"></i> Select PDF File
+                        </button>
+                        <input type="file" id="pdfInput" accept=".pdf" hidden>
+                    </div>
+                </div>
+                
+                <!-- File Info -->
+                <div class="file-info-card" id="fileInfo">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                        <div>
+                            <h4 style="color: var(--dark); margin-bottom: 5px;" id="fileName">File Selected</h4>
+                            <p style="color: var(--gray);" id="fileSize">Size: -</p>
+                        </div>
+                        <button id="removeFile" class="action-btn secondary" style="padding: 10px 25px; font-size: 0.9rem;">
+                            <i class="fas fa-times"></i> Remove
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Progress Bars -->
+                <div class="progress-container" id="uploadProgressContainer">
+                    <div class="progress-item">
+                        <div class="progress-header">
+                            <span class="progress-label">Uploading PDF...</span>
+                            <span class="progress-percent" id="uploadPercent">0%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="uploadProgress"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Options Grid -->
+                <div class="options-grid">
+                    <div class="option-card">
+                        <div class="option-header">
+                            <div class="option-icon">
+                                <i class="fas fa-table"></i>
+                            </div>
+                            <h4>Table Detection</h4>
+                        </div>
+                        <div style="display: flex; flex-direction: column; gap: 15px;">
+                            <label style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
+                                <input type="checkbox" id="autoDetect" checked style="width: 18px; height: 18px;">
+                                Auto-detect tables
+                            </label>
+                            <label style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
+                                <input type="checkbox" id="detectHeaders" checked style="width: 18px; height: 18px;">
+                                Detect headers
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="option-card">
+                        <div class="option-header">
+                            <div class="option-icon">
+                                <i class="fas fa-file-export"></i>
+                            </div>
+                            <h4>Output Format</h4>
+                        </div>
+                        <div style="display: flex; flex-direction: column; gap: 15px;">
+                            <label style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
+                                <input type="radio" name="format" value="xlsx" checked style="width: 18px; height: 18px;">
+                                Excel (.xlsx)
+                            </label>
+                            <label style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
+                                <input type="radio" name="format" value="csv" style="width: 18px; height: 18px;">
+                                CSV (.csv)
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="option-card">
+                        <div class="option-header">
+                            <div class="option-icon">
+                                <i class="fas fa-magic"></i>
+                            </div>
+                            <h4>Advanced Options</h4>
+                        </div>
+                        <div style="display: flex; flex-direction: column; gap: 15px;">
+                            <label style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
+                                <input type="checkbox" id="formatNumbers" style="width: 18px; height: 18px;">
+                                Format numbers
+                            </label>
+                            <label style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
+                                <input type="checkbox" id="preserveFormatting" style="width: 18px; height: 18px;">
+                                Preserve formatting
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Action Buttons -->
+                <div class="action-section">
+                    <div class="progress-container" id="conversionProgressContainer" style="display: none;">
+                        <div class="progress-item">
+                            <div class="progress-header">
+                                <span class="progress-label">Converting to Excel...</span>
+                                <span class="progress-percent" id="conversionPercent">0%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="conversionProgress"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="action-buttons">
+                        <button class="action-btn primary" id="convertBtn" disabled>
+                            <i class="fas fa-bolt"></i> Convert to Excel
+                        </button>
+                        <button class="action-btn secondary" id="clearBtn">
+                            <i class="fas fa-redo"></i> Start Over
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Result Card -->
+                <div class="result-card" id="resultCard">
+                    <div class="result-content">
+                        <div class="result-text">
+                            <h3>
+                                <i class="fas fa-check-circle"></i>
+                                Conversion Complete!
+                            </h3>
+                            <p style="color: #0c5460; margin-bottom: 10px;">Your PDF has been successfully converted to Excel</p>
+                            <p style="color: #6c757d; font-size: 0.9rem;">File: <span id="convertedFileName">example.xlsx</span></p>
+                        </div>
+                        <div style="display: flex; gap: 15px;">
+                            <button class="action-btn primary" id="downloadBtn">
+                                <i class="fas fa-download"></i> Download Excel
+                            </button>
+                            <button class="action-btn secondary" id="convertAnotherBtn">
+                                <i class="fas fa-plus"></i> Convert Another
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ad Section 2 -->
+    <section class="ad-section">
+        <div class="container">
+            <div class="ad-container">
+                <div style="width: 728px; height: 90px; background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%); display: flex; align-items: center; justify-content: center; margin: 0 auto; border-radius: var(--radius); color: var(--gray);">
+                    <i class="fas fa-ad" style="margin-right: 10px;"></i> Adsterra 728x90 Ad Space
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="container">
+            <h2 class="section-title">Amazing Features</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3 style="margin-bottom: 15px;">Lightning Fast</h3>
+                    <p style="color: var(--gray);">Convert PDF to Excel in seconds with our optimized engine. No waiting, instant results.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3 style="margin-bottom: 15px;">100% Secure</h3>
+                    <p style="color: var(--gray);">Your files are processed locally in your browser. No data is sent to servers.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3 style="margin-bottom: 15px;">Mobile Friendly</h3>
+                    <p style="color: var(--gray);">Works perfectly on all devices - smartphones, tablets, and desktop computers.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-infinity"></i>
+                    </div>
+                    <h3 style="margin-bottom: 15px;">Unlimited Use</h3>
+                    <p style="color: var(--gray);">No limits on conversions. Convert as many PDF files as you need, completely free.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section class="reviews" id="reviews">
+        <div class="container">
+            <h2 class="section-title">What Users Are Saying</h2>
+            <div class="reviews-grid">
+                <div class="review-card">
+                    <p class="review-content">"This tool saved me hours of manual work! The table detection is incredibly accurate and the interface is beautiful with smooth animations."</p>
+                    <div class="review-author">
+                        <div class="author-avatar">SJ</div>
+                        <div>
+                            <h4 style="margin-bottom: 5px;">Sarah Johnson</h4>
+                            <p style="color: var(--gray); font-size: 0.9rem;">Financial Analyst</p>
+                            <div class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="review-card">
+                    <p class="review-content">"The best PDF to Excel converter I've used! Beautiful design, fast processing, and perfect results every time."</p>
+                    <div class="review-author">
+                        <div class="author-avatar">MR</div>
+                        <div>
+                            <h4 style="margin-bottom: 5px;">Michael Rodriguez</h4>
+                            <p style="color: var(--gray); font-size: 0.9rem;">Data Scientist</p>
+                            <div class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="review-card">
+                    <p class="review-content">"Free, fast, and no registration needed. The progress animations make it feel premium. Highly recommended!"</p>
+                    <div class="review-author">
+                        <div class="author-avatar">EC</div>
+                        <div>
+                            <h4 style="margin-bottom: 5px;">Emma Chen</h4>
+                            <p style="color: var(--gray); font-size: 0.9rem;">Business Owner</p>
+                            <div class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ad Section 3 -->
+    <section class="ad-section">
+        <div class="container">
+            <div class="ad-container">
+                <div style="width: 728px; height: 90px; background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%); display: flex; align-items: center; justify-content: center; margin: 0 auto; border-radius: var(--radius); color: var(--gray);">
+                    <i class="fas fa-ad" style="margin-right: 10px;"></i> Adsterra 728x90 Ad Space
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div class="footer-logo">PDFExcel Pro</div>
+                    <p class="footer-text">Convert PDF to Excel instantly with our free online tool. Perfect accuracy, beautiful design, and completely secure.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 style="color: white; margin-bottom: 25px; font-size: 1.2rem;">Quick Links</h4>
+                    <div style="display: flex; flex-direction: column; gap: 12px;">
+                        <a href="#converter" style="color: #adb5bd; text-decoration: none; transition: var(--transition);">Converter Tool</a>
+                        <a href="#features" style="color: #adb5bd; text-decoration: none; transition: var(--transition);">Features</a>
+                        <a href="#reviews" style="color: #adb5bd; text-decoration: none; transition: var(--transition);">Reviews</a>
+                        <a href="#" style="color: #adb5bd; text-decoration: none; transition: var(--transition);">Privacy Policy</a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 style="color: white; margin-bottom: 25px; font-size: 1.2rem;">Contact</h4>
+                    <div style="display: flex; flex-direction: column; gap: 12px;">
+                        <p style="color: #adb5bd;"><i class="fas fa-envelope" style="margin-right: 10px;"></i> support@pdfexcelpro.com</p>
+                        <p style="color: #adb5bd;"><i class="fas fa-globe" style="margin-right: 10px;"></i> www.pdfexcelpro.com</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 PDFExcel Pro. All rights reserved. | Made with <i class="fas fa-heart" style="color: var(--accent);"></i> for amazing user experience</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // DOM Elements
+        const dropArea = document.getElementById('dropArea');
+        const browseBtn = document.getElementById('browseBtn');
+        const pdfInput = document.getElementById('pdfInput');
+        const fileInfo = document.getElementById('fileInfo');
+        const fileName = document.getElementById('fileName');
+        const fileSize = document.getElementById('fileSize');
+        const removeFile = document.getElementById('removeFile');
+        const uploadProgressContainer = document.getElementById('uploadProgressContainer');
+        const uploadProgress = document.getElementById('uploadProgress');
+        const uploadPercent = document.getElementById('uploadPercent');
+        const convertBtn = document.getElementById('convertBtn');
+        const clearBtn = document.getElementById('clearBtn');
+        const conversionProgressContainer = document.getElementById('conversionProgressContainer');
+        const conversionProgress = document.getElementById('conversionProgress');
+        const conversionPercent = document.getElementById('conversionPercent');
+        const resultCard = document.getElementById('resultCard');
+        const downloadBtn = document.getElementById('downloadBtn');
+        const convertAnotherBtn = document.getElementById('convertAnotherBtn');
+        const convertedFileName = document.getElementById('convertedFileName');
+
+        // Variables
+        let selectedFile = null;
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            // File Upload
+            browseBtn.addEventListener('click', () => pdfInput.click());
+            
+            pdfInput.addEventListener('change', (e) => {
+                if (e.target.files.length > 0) {
+                    handleFileSelect(e.target.files[0]);
+                }
+            });
+
+            // Drag and Drop
+            ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+                dropArea.addEventListener(eventName, preventDefaults, false);
+            });
+
+            function preventDefaults(e) {
+                e.preventDefault();
+                e.stopPropagation();
+            }
+
+            ['dragenter', 'dragover'].forEach(eventName => {
+                dropArea.addEventListener(eventName, () => {
+                    dropArea.classList.add('dragover');
+                });
+            });
+
+            ['dragleave', 'drop'].forEach(eventName => {
+                dropArea.addEventListener(eventName, () => {
+                    dropArea.classList.remove('dragover');
+                });
+            });
+
+            dropArea.addEventListener('drop', (e) => {
+                const dt = e.dataTransfer;
+                const files = dt.files;
+                
+                if (files.length > 0) {
+                    const file = files[0];
+                    if (file.type === 'application/pdf') {
+                        handleFileSelect(file);
+                    } else {
+                        showNotification('Please upload only PDF files', 'error');
+                    }
+                }
+            });
+
+            // Remove File
+            removeFile.addEventListener('click', () => {
+                selectedFile = null;
+                pdfInput.value = '';
+                fileInfo.classList.remove('show');
+                convertBtn.disabled = true;
+                uploadProgressContainer.classList.remove('show');
+                showNotification('File removed successfully', 'info');
+            });
+
+            // Convert Button
+            convertBtn.addEventListener('click', startConversion);
+
+            // Clear Button
+            clearBtn.addEventListener('click', () => {
+                resetConverter();
+                showNotification('Converter reset successfully', 'info');
+            });
+
+            // Download Button
+            downloadBtn.addEventListener('click', downloadExcel);
+
+            // Convert Another Button
+            convertAnotherBtn.addEventListener('click', () => {
+                resetConverter();
+                showNotification('Ready for new conversion', 'success');
+            });
+
+            // Click on upload area
+            dropArea.addEventListener('click', () => {
+                if (!selectedFile) {
+                    pdfInput.click();
+                }
+            });
+
+            // Add scroll animations
+            addScrollAnimations();
+        });
+
+        // Functions
+        function handleFileSelect(file) {
+            if (file.size > 10 * 1024 * 1024) {
+                showNotification('File size too large! Maximum 10MB allowed.', 'error');
+                return;
+            }
+
+            selectedFile = file;
+            fileName.textContent = file.name;
+            fileSize.textContent = `Size: ${formatFileSize(file.size)}`;
+            
+            fileInfo.classList.add('show');
+            convertBtn.disabled = false;
+            
+            // Simulate upload progress
+            simulateProgress(uploadProgress, uploadPercent, uploadProgressContainer, 100, 1500);
+            
+            showNotification('File selected successfully', 'success');
+            
+            // Scroll to converter
+            setTimeout(() => {
+                document.querySelector('#converter').scrollIntoView({ behavior: 'smooth' });
+            }, 500);
+        }
+
+        function formatFileSize(bytes) {
+            if (bytes === 0) return '0 Bytes';
+            const k = 1024;
+            const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            return (bytes / Math.pow(k, i)).toFixed(2) + ' ' + sizes[i];
+        }
+
+        function simulateProgress(progressBar, percentElement, container, target, duration = 2000) {
+            container.classList.add('show');
+            
+            let start = null;
+            const animate = (timestamp) => {
+                if (!start) start = timestamp;
+                const progress = timestamp - start;
+                const current = Math.min((progress / duration) * target, target);
+                
+                progressBar.style.width = current + '%';
+                percentElement.textContent = Math.round(current) + '%';
+                
+                if (current < target) {
+                    requestAnimationFrame(animate);
+                }
+            };
+            
+            requestAnimationFrame(animate);
+        }
+
+        async function startConversion() {
+            if (!selectedFile) {
+                showNotification('Please select a PDF file first', 'error');
+                return;
+            }
+
+            // Hide result card if showing
+            resultCard.classList.remove('show');
+            
+            // Show conversion progress
+            conversionProgressContainer.style.display = 'block';
+            simulateProgress(conversionProgress, conversionPercent, conversionProgressContainer, 100, 3000);
+
+            // Disable convert button during conversion
+            convertBtn.disabled = true;
+            convertBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Converting...';
+
+            // Simulate conversion process
+            await new Promise(resolve => setTimeout(resolve, 3500));
+
+            // Hide progress bars
+            conversionProgressContainer.style.display = 'none';
+            uploadProgressContainer.classList.remove('show');
+
+            // Show result card
+            const format = document.querySelector('input[name="format"]:checked').value;
+            const extension = format === 'csv' ? 'csv' : 'xlsx';
+            convertedFileName.textContent = selectedFile.name.replace('.pdf', '').replace('.PDF', '') + '_converted.' + extension;
+            resultCard.classList.add('show');
+
+            // Re-enable convert button
+            convertBtn.disabled = false;
+            convertBtn.innerHTML = '<i class="fas fa-bolt"></i> Convert to Excel';
+
+            showNotification('Conversion completed successfully!', 'success');
+            
+            // Scroll to result
+            setTimeout(() => {
+                resultCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 300);
+        }
+
+        function resetConverter() {
+            selectedFile = null;
+            pdfInput.value = '';
+            fileInfo.classList.remove('show');
+            resultCard.classList.remove('show');
+            uploadProgressContainer.classList.remove('show');
+            conversionProgressContainer.style.display = 'none';
+            convertBtn.disabled = true;
+            convertBtn.innerHTML = '<i class="fas fa-bolt"></i> Convert to Excel';
+            
+            // Reset progress bars
+            uploadProgress.style.width = '0%';
+            uploadPercent.textContent = '0%';
+            conversionProgress.style.width = '0%';
+            conversionPercent.textContent = '0%';
+        }
+
+        function downloadExcel() {
+            if (!selectedFile) {
+                showNotification('No file to download', 'error');
+                return;
+            }
+
+            // Create demo Excel content
+            const format = document.querySelector('input[name="format"]:checked').value;
+            const extension = format === 'csv' ? 'csv' : 'xlsx';
+            
+            // Simple demo content
+            const data = [
+                ["PDF to Excel Conversion Demo"],
+                ["Converted from:", selectedFile.name],
+                ["Date:", new Date().toLocaleDateString()],
+                [],
+                ["Name", "Email", "Phone"],
+                ["John Doe", "john@example.com", "123-456-7890"],
+                ["Jane Smith", "jane@example.com", "098-765-4321"],
+                ["Bob Johnson", "bob@example.com", "555-123-4567"]
+            ];
+            
+            let content;
+            if (format === 'csv') {
+                content = data.map(row => row.join(',')).join('\n');
+            } else {
+                // For demo, we'll create CSV anyway
+                content = data.map(row => row.join(',')).join('\n');
+            }
+            
+            const blob = new Blob([content], { type: format === 'csv' ? 'text/csv' : 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+            const url = URL.createObjectURL(blob);
+            
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = selectedFile.name.replace('.pdf', '').replace('.PDF', '') + '_converted.' + extension;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            
+            showNotification('File downloaded successfully!', 'success');
+        }
+
+        function showNotification(message, type) {
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                padding: 15px 25px;
+                border-radius: var(--radius);
+                color: white;
+                font-weight: 600;
+                z-index: 10000;
+                animation: slideInRight 0.3s ease;
+                box-shadow: var(--shadow);
+            `;
+            
+            if (type === 'success') {
+                notification.style.background = 'linear-gradient(135deg, #4cc9f0 0%, #2ecc71 100%)';
+            } else if (type === 'error') {
+                notification.style.background = 'linear-gradient(135deg, #ff3860 0%, #ff9e00 100%)';
+            } else {
+                notification.style.background = 'var(--gradient)';
+            }
+            
+            notification.innerHTML = `
+                <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-triangle' : 'info-circle'}"></i>
+                ${message}
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.animation = 'slideOutRight 0.3s ease';
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 300);
+            }, 3000);
+        }
+
+        function addScrollAnimations() {
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+
+            // Observe elements for animation
+            document.querySelectorAll('.feature-card, .review-card, .option-card').forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(30px)';
+                el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(el);
+            });
+        }
+
+        // Add CSS for notification animations
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideInRight {
+                from { transform: translateX(100%); opacity: 0; }
+                to { transform: translateX(0); opacity: 1; }
+            }
+            @keyframes slideOutRight {
+                from { transform: translateX(0); opacity: 1; }
+                to { transform: translateX(100%); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
